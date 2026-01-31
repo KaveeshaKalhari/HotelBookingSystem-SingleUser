@@ -1,0 +1,61 @@
+@model List<HotelBookingSystem.Models.Booking>
+@{
+    ViewData["Title"] = "All Bookings";
+}
+<!-- Page header -->
+<h3 class="text-center text-primary mb-4">Your Bookings</h3>
+
+<div class="mb-3 text-right">
+    <a asp-controller="Booking" asp-action="ExportXml" class="btn btn-success">Export to XML</a>
+</div>
+
+<!-- Booking table -->
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Check-In</th><th>Check-Out</th><th>Room</th><th>Request</th><th>Recurring</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.CheckIn.ToShortDateString()</td>
+            <td>@b.CheckOut.ToShortDateString()</td>
+            <td>@b.RoomType</td>
+            <td>@b.SpecialRequest</td>
+            <td>@(b.IsRecurring ? "Yes" : "No")</td>
+            <td>
+                <a class="btn btn-sm btn-info" href="/Booking/Edit/@b.Id">Edit</a>
+                <button type="button"
+                        class="btn btn-sm btn-danger"
+                        data-toggle="modal"
+                        data-target="#deleteModal-@b.Id">
+                    Delete
+                </button>
+                
+                <!-- Delete Confirmation Modal -->
+                <div class="modal fade" id="deleteModal-@b.Id" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel-@b.Id" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title" id="deleteModalLabel-@b.Id">Confirm Delete</h5>
+                            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to delete this booking?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <a href="/Booking/Delete/@b.Id" class="btn btn-danger">Yes, Delete</a>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

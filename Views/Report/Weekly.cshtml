@@ -1,0 +1,35 @@
+@model List<HotelBookingSystem.Models.Booking>
+@{
+    ViewData["Title"] = "Weekly Report";
+}
+<h3 class="text-center text-primary mb-4">This Week's Bookings</h3>
+
+<div class="mb-3 text-right">
+    <a asp-controller="Report" asp-action="ExportWeeklyXml" class="btn btn-success">Export to XML</a>
+</div>
+
+<!-- Table displaying the bookings -->
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Check-In</th>
+        <th>Check-Out</th>
+        <th>Room Type</th>
+        <th>SpecialRequest</th>
+        <th>Recurring</th>
+    </tr>
+    </thead>
+    <tbody>
+    @* Loop through each booking in the model and display a table row *@
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.CheckIn.ToShortDateString()</td>
+            <td>@b.CheckOut.ToShortDateString()</td>
+            <td>@b.RoomType</td>
+            <td>@b.SpecialRequest</td>
+            <td>@(b.IsRecurring ? "Yes" : "No")</td>
+        </tr>
+    }
+    </tbody>
+</table>

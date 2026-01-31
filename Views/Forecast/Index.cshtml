@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Forecast";
+}
+
+<!-- Heading for forecast page -->
+<h3 class="text-center text-primary mb-4">Booking Forecast</h3>
+
+<div class="alert alert-info">
+    <strong>Bookings (next week):</strong> @ViewData["BookingCount"]<br />
+    <strong>Room Availability:</strong> @ViewData["Availability"]<br />
+    <strong>Pricing Trends:</strong> @ViewData["Pricing"]
+</div>
+
+<div class="mb-3 text-right">
+    <a asp-controller="Forecast" asp-action="ExportForecastXml" class="btn btn-success">Export Forecast to XML</a>
+</div>
